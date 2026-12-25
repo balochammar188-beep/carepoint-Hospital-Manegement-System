@@ -1,169 +1,103 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CarePoint - Bedroom Management</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CarePoint - Bedrooms</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f1f5fb;color:#243247;padding:30px}
+.container{max-width:1150px;margin:auto}
+.header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;margin-bottom:30px}
+.header h1{color:#2563eb;font-size:30px}
+.header p{color:#718096;margin-top:7px}
+.back-btn{background:#2563eb;color:white;padding:12px 20px;border-radius:9px;text-decoration:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-bottom:25px}
+.card,.section{background:white;padding:25px;border-radius:15px;box-shadow:0 4px 15px #00000008}
+.card h3{color:#718096;font-size:15px}
+.card h2{color:#2563eb;font-size:30px;margin-top:12px}
+.section{margin-bottom:25px}
+.section h2{margin-bottom:20px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
+input,select{width:100%;padding:13px;border:1px solid #dce3ee;border-radius:9px;outline:none;font-size:15px;background:white}
+input:focus,select:focus{border-color:#2563eb}
+.add-btn{background:#2563eb;color:white;border:none;padding:13px 22px;border-radius:9px;cursor:pointer;margin-top:18px;font-size:15px}
+.search{margin-bottom:18px;max-width:350px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{padding:15px;text-align:left;border-bottom:1px solid #edf0f5}
+th{background:#eff5ff;color:#2563eb}
+td button{border:none;padding:8px 12px;border-radius:6px;cursor:pointer;background:#fee2e2;color:#dc2626}
+@media(max-width:600px){body{padding:15px}}
+</style>
 </head>
-
 <body>
-
 <div class="container">
 
-    <h1>Bedroom Management</h1>
-    <p>Manage hospital beds and rooms easily.</p>
-
-    <h2>Bed Overview</h2>
-
-    <div class="cards">
-
-        <div class="card blue">
-            <h3>Total Beds</h3>
-            <h1 id="totalBeds">0</h1>
-        </div>
-
-        <div class="card">
-            <h3>Available Beds</h3>
-            <h1 id="availableBeds">0</h1>
-        </div>
-
-        <div class="card">
-            <h3>Occupied Beds</h3>
-            <h1 id="occupiedBeds">0</h1>
-        </div>
-
-    </div>
-
-    <h2>Add New Bed</h2>
-
-    <form id="bedForm">
-
-        <input type="text" id="roomNumber"
-            placeholder="Enter Room Number" required>
-
-        <input type="text" id="bedNumber"
-            placeholder="Enter Bed Number" required>
-
-        <select id="bedStatus">
-            <option value="Available">Available</option>
-            <option value="Occupied">Occupied</option>
-        </select>
-
-        <button type="submit">+ Add Bed</button>
-
-    </form>
-
-    <h2>Bed Records</h2>
-
-    <table>
-        <thead>
-            <tr>
-                <th>Room Number</th>
-                <th>Bed Number</th>
-                <th>Status</th>
-                <th>Action</th>
-            </tr>
-        </thead>
-
-        <tbody id="bedTable"></tbody>
-    </table>
-
-    <br>
-
-    <a href="index.html">Back to Dashboard</a>
-
+<div class="header">
+<div>
+<h1>Bedrooms Management</h1>
+<p>Manage hospital rooms and bed availability.</p>
+</div>
+<a href="index.html" class="back-btn">← Dashboard</a>
 </div>
 
-<script>
+<div class="stats">
+<div class="card">
+<h3>Total Beds</h3>
+<h2 id="totalBeds">0</h2>
+</div>
+<div class="card">
+<h3>Available Beds</h3>
+<h2 id="availableBeds">0</h2>
+</div>
+<div class="card">
+<h3>Occupied Beds</h3>
+<h2 id="occupiedBeds">0</h2>
+</div>
+</div>
 
-let beds = JSON.parse(
-    localStorage.getItem("carepointBeds")
-) || [];
+<div class="section">
+<h2>➕ Add New Bed</h2>
+<div class="form-grid">
+<input type="text" id="bedNumber" placeholder="Bed Number">
+<select id="bedType">
+<option value="">Select Room Type</option>
+<option>General</option>
+<option>Private</option>
+<option>ICU</option>
+<option>Emergency</option>
+</select>
+<select id="bedStatus">
+<option value="Available">Available</option>
+<option value="Occupied">Occupied</option>
+</select>
+<input type="text" id="bedPatient" placeholder="Patient Name (if occupied)">
+</div>
+<button class="add-btn" onclick="addBed()">Add Bed</button>
+</div>
 
-const bedForm = document.getElementById("bedForm");
+<div class="section">
+<h2>Bed Records</h2>
+<input type="text" id="searchBed" class="search" placeholder="Search bed..." oninput="showBeds()">
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Bed Number</th>
+<th>Room Type</th>
+<th>Status</th>
+<th>Patient</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="bedTable"></tbody>
+</table>
+</div>
+</div>
 
-function displayBeds() {
-
-    const table = document.getElementById("bedTable");
-
-    table.innerHTML = "";
-
-    let available = 0;
-    let occupied = 0;
-
-    beds.forEach((bed, index) => {
-
-        if (bed.status === "Available") {
-            available++;
-        } else {
-            occupied++;
-        }
-
-        table.innerHTML += `
-            <tr>
-                <td>${bed.room}</td>
-                <td>${bed.number}</td>
-                <td>${bed.status}</td>
-                <td>
-                    <button onclick="deleteBed(${index})">
-                        Delete
-                    </button>
-                </td>
-            </tr>
-        `;
-
-    });
-
-    document.getElementById("totalBeds").innerText = beds.length;
-    document.getElementById("availableBeds").innerText = available;
-    document.getElementById("occupiedBeds").innerText = occupied;
-
-}
-
-bedForm.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    const bed = {
-        room: document.getElementById("roomNumber").value.trim(),
-        number: document.getElementById("bedNumber").value.trim(),
-        status: document.getElementById("bedStatus").value
-    };
-
-    beds.push(bed);
-
-    localStorage.setItem(
-        "carepointBeds",
-        JSON.stringify(beds)
-    );
-
-    bedForm.reset();
-
-    displayBeds();
-
-});
-
-function deleteBed(index) {
-
-    if (confirm("Delete this bed?")) {
-
-        beds.splice(index, 1);
-
-        localStorage.setItem(
-            "carepointBeds",
-            JSON.stringify(beds)
-        );
-
-        displayBeds();
-
-    }
-
-}
-
-displayBeds();
-
-</script>
-
+</div>
+<script src="script.js"></script>
 </body>
 </html>

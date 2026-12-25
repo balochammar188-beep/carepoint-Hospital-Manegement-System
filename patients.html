@@ -1,73 +1,307 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CarePoint - Patients</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CarePoint | Patients Management</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fb;
+    color: #243047;
+}
+
+.patient-page {
+    padding: 30px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.page-header h1 {
+    color: #2878e8;
+    background: none;
+    padding: 0;
+    margin: 0 0 8px;
+    text-align: left;
+    font-size: 30px;
+}
+
+.page-header p {
+    color: #8993a5;
+}
+
+.back-btn {
+    text-decoration: none;
+    background: #2878e8;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 9px;
+}
+
+.patient-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.stat-box {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+.stat-box h3 {
+    color: #7d8798;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.stat-box h2 {
+    color: #2878e8;
+    font-size: 30px;
+}
+
+.patient-form,
+.patient-list {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+.patient-form h2,
+.patient-list h2 {
+    margin-bottom: 20px;
+    color: #243047;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.patient-form input,
+.patient-list input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e0e6ef;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.patient-form input:focus,
+.patient-list input:focus {
+    border-color: #2878e8;
+}
+
+.add-btn {
+    background: #2878e8;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 14px 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.add-btn:hover,
+.back-btn:hover {
+    background: #165fc4;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+.patient-list table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+.patient-list th,
+.patient-list td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.patient-list th {
+    background: #edf4ff;
+    color: #2878e8;
+}
+
+.patient-list td button {
+    padding: 8px 12px;
+    margin: 3px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: white;
+}
+
+.patient-list td button:first-child {
+    background: #2878e8;
+}
+
+.patient-list td button:last-child {
+    background: #e74c3c;
+}
+
+@media(max-width: 700px) {
+    .patient-page {
+        padding: 16px;
+    }
+
+    .patient-stats,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .patient-form,
+    .patient-list {
+        padding: 18px;
+    }
+}
+</style>
 </head>
+
 <body>
 
-    <div class="patient-page">
+<div class="patient-page">
 
-        <div class="page-header">
-            <div>
-                <h1>Patients Management</h1>
-                <p>Manage hospital patients easily</p>
-            </div>
-            <a href="index.html">Back to Dashboard</a>
+    <!-- HEADER -->
+
+    <header class="page-header">
+
+        <div>
+            <h1>👥 Patients Management</h1>
+            <p>Manage hospital patients easily with CarePoint</p>
         </div>
 
-        <div class="patient-stats">
-            <div class="stat-box">
-                <h3>Total Patients</h3>
-                <h2 id="totalPatients">0</h2>
-            </div>
+        <a href="index.html" class="back-btn">
+            ← Back to Dashboard
+        </a>
 
-            <div class="stat-box">
-                <h3>New Patients</h3>
-                <h2 id="newPatients">0</h2>
-            </div>
+    </header>
+
+
+    <!-- PATIENT STATISTICS -->
+
+    <div class="patient-stats">
+
+        <div class="stat-box">
+            <h3>Total Patients</h3>
+            <h2 id="totalPatients">0</h2>
         </div>
 
-        <div class="patient-form">
-            <h2>Add New Patient</h2>
-
-            <input type="text" id="patientName"
-                placeholder="Enter Patient Name">
-
-            <input type="number" id="patientAge"
-                placeholder="Enter Patient Age">
-
-            <input type="text" id="patientDisease"
-                placeholder="Enter Disease">
-
-            <button onclick="addPatient()">Add Patient</button>
-        </div>
-
-        <div class="patient-list">
-            <h2>Patient Records</h2>
-
-            <input type="text" id="searchPatient"
-                placeholder="Search patient..."
-                oninput="showPatients()">
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>Age</th>
-                        <th>Disease</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-
-                <tbody id="patientTable"></tbody>
-            </table>
+        <div class="stat-box">
+            <h3>New Patients</h3>
+            <h2 id="newPatients">0</h2>
         </div>
 
     </div>
 
-    <script src="script.js"></script>
+
+    <!-- ADD PATIENT FORM -->
+
+    <div class="patient-form">
+
+        <h2>➕ Add New Patient</h2>
+
+        <div class="form-grid">
+
+            <input
+                type="text"
+                id="patientName"
+                placeholder="Enter Patient Name"
+            >
+
+            <input
+                type="number"
+                id="patientAge"
+                placeholder="Enter Patient Age"
+                min="1"
+            >
+
+            <input
+                type="text"
+                id="patientDisease"
+                placeholder="Enter Disease"
+            >
+
+        </div>
+
+        <button class="add-btn" onclick="addPatient()">
+            + Add Patient
+        </button>
+
+    </div>
+
+
+    <!-- PATIENT RECORDS -->
+
+    <div class="patient-list">
+
+        <h2>📋 Patient Records</h2>
+
+        <input
+            type="text"
+            id="searchPatient"
+            placeholder="🔍 Search patient by name or disease..."
+            oninput="showPatients()"
+        >
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Patient Name</th>
+                        <th>Age</th>
+                        <th>Disease</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="patientTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
 </body>
 </html>

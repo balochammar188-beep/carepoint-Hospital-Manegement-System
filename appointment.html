@@ -1,164 +1,241 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CarePoint - Appointment Management</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CarePoint - Appointments</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5fb;
+    color: #243247;
+    padding: 30px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    color: #2563eb;
+    font-size: 30px;
+}
+
+.header p {
+    color: #718096;
+    margin-top: 7px;
+}
+
+.back-btn {
+    background: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 9px;
+    text-decoration: none;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.stat-card, .section {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #00000008;
+}
+
+.stat-card h3 {
+    color: #718096;
+    font-size: 15px;
+}
+
+.stat-card h2 {
+    color: #2563eb;
+    font-size: 30px;
+    margin-top: 12px;
+}
+
+.section {
+    margin-bottom: 25px;
+}
+
+.section h2 {
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce3ee;
+    border-radius: 9px;
+    outline: none;
+    font-size: 15px;
+    background: white;
+}
+
+input:focus, select:focus {
+    border-color: #2563eb;
+}
+
+.add-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 9px;
+    cursor: pointer;
+    margin-top: 18px;
+    font-size: 15px;
+}
+
+.search {
+    margin-bottom: 18px;
+    max-width: 350px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #edf0f5;
+}
+
+th {
+    background: #eff5ff;
+    color: #2563eb;
+}
+
+td button {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 2px;
+}
+
+td button:first-child {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+td button:last-child {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+@media(max-width:600px) {
+    body { padding: 15px; }
+}
+</style>
 </head>
 
 <body>
-
 <div class="container">
 
-    <h1>Appointment Management</h1>
-    <p>Book and manage patient appointments</p>
+    <div class="header">
+        <div>
+            <h1>Appointments Management</h1>
+            <p>Manage hospital appointments easily.</p>
+        </div>
+        <a href="index.html" class="back-btn">← Dashboard</a>
+    </div>
 
-    <h2>Book New Appointment</h2>
+    <div class="stats">
+        <div class="stat-card">
+            <h3>Total Appointments</h3>
+            <h2 id="totalAppointments">0</h2>
+        </div>
+        <div class="stat-card">
+            <h3>New Appointments</h3>
+            <h2 id="newAppointments">0</h2>
+        </div>
+    </div>
 
-    <form id="appointmentForm">
+    <div class="section">
+        <h2>➕ Book New Appointment</h2>
 
-        <input type="text" id="patientName"
-            placeholder="Patient Name" required>
+        <div class="form-grid">
+            <input type="text" id="appointmentPatient" placeholder="Patient Name">
+            <input type="text" id="appointmentDoctor" placeholder="Doctor Name">
+            <input type="date" id="appointmentDate">
+            <input type="time" id="appointmentTime">
+            <select id="appointmentStatus">
+                <option value="Pending">Pending</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Completed">Completed</option>
+            </select>
+        </div>
 
-        <input type="text" id="doctorName"
-            placeholder="Doctor Name" required>
+        <button class="add-btn" onclick="addAppointment()">Book Appointment</button>
+    </div>
 
-        <input type="date" id="appointmentDate" required>
+    <div class="section">
+        <h2>Appointment Records</h2>
 
-        <input type="time" id="appointmentTime" required>
+        <input
+            type="text"
+            id="searchAppointment"
+            class="search"
+            placeholder="Search appointment..."
+            oninput="showAppointments()"
+        >
 
-        <select id="appointmentStatus">
-            <option value="Scheduled">Scheduled</option>
-            <option value="Completed">Completed</option>
-            <option value="Cancelled">Cancelled</option>
-        </select>
-
-        <button type="submit">Book Appointment</button>
-
-    </form>
-
-    <h2>Appointment Records</h2>
-
-    <div id="appointmentList"></div>
-
-    <br>
-
-    <a href="index.html">Back to Dashboard</a>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="appointmentTable"></tbody>
+            </table>
+        </div>
+    </div>
 
 </div>
 
-<script>
-
-let appointments = [];
-
-try {
-    appointments = JSON.parse(
-        localStorage.getItem("carepointAppointments")
-    ) || [];
-} catch (error) {
-    appointments = [];
-}
-
-const form = document.getElementById("appointmentForm");
-const appointmentList = document.getElementById("appointmentList");
-
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[char]);
-}
-
-function displayAppointments() {
-
-    appointmentList.innerHTML = "";
-
-    appointments.forEach((appointment, index) => {
-
-        appointmentList.innerHTML += `
-            <div class="appointment-card">
-
-                <h3>${escapeHTML(appointment.patient)}</h3>
-
-                <p>Doctor: ${escapeHTML(appointment.doctor)}</p>
-
-                <p>Date: ${escapeHTML(appointment.date)}</p>
-
-                <p>Time: ${escapeHTML(appointment.time)}</p>
-
-                <p>Status: ${escapeHTML(appointment.status)}</p>
-
-                <button onclick="deleteAppointment(${index})">
-                    Delete
-                </button>
-
-            </div>
-        `;
-
-    });
-
-    if (appointments.length === 0) {
-        appointmentList.innerHTML =
-            "<p>No appointments found.</p>";
-    }
-
-}
-
-form.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    const appointment = {
-
-        patient: document.getElementById("patientName").value.trim(),
-
-        doctor: document.getElementById("doctorName").value.trim(),
-
-        date: document.getElementById("appointmentDate").value,
-
-        time: document.getElementById("appointmentTime").value,
-
-        status: document.getElementById("appointmentStatus").value
-
-    };
-
-    appointments.push(appointment);
-
-    localStorage.setItem(
-        "carepointAppointments",
-        JSON.stringify(appointments)
-    );
-
-    form.reset();
-
-    displayAppointments();
-
-});
-
-function deleteAppointment(index) {
-
-    if (confirm("Delete this appointment?")) {
-
-        appointments.splice(index, 1);
-
-        localStorage.setItem(
-            "carepointAppointments",
-            JSON.stringify(appointments)
-        );
-
-        displayAppointments();
-
-    }
-
-}
-
-displayAppointments();
-
-</script>
-
+<script src="script.js"></script>
 </body>
 </html>

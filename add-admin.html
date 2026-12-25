@@ -1,46 +1,134 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Admin - CarePoint</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CarePoint - Add Admin</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5fb;
+    color: #243247;
+}
+
+header {
+    background: #1769e0;
+    color: white;
+    padding: 25px;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #00000010;
+}
+
+h2 {
+    color: #1769e0;
+    margin-bottom: 25px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0 18px;
+    border: 1px solid #d5deeb;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+button {
+    background: #1769e0;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #0d50b5;
+}
+
+table {
+    width: 100%;
+    margin-top: 25px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+
+th {
+    color: #1769e0;
+}
+</style>
 </head>
+
 <body>
 
-<div class="main-content">
-    <h2>Add New Admin</h2>
+<header>CarePoint | Add Admin</header>
 
-    <form id="adminForm">
-        <label>Admin Name</label>
-        <input type="text" id="adminName" placeholder="Enter admin name" required>
+<div class="container">
+<div class="card">
 
-        <label>Email Address</label>
-        <input type="email" id="adminEmail" placeholder="Enter email" required>
+<h2>Add New Admin</h2>
 
-        <label>Password</label>
-        <input type="password" id="adminPassword" placeholder="Enter password" required>
+<form id="adminForm">
+<label>Admin Name</label>
+<input type="text" id="adminName" placeholder="Enter admin name" required>
 
-        <button type="submit">Add Admin</button>
-    </form>
+<label>Email Address</label>
+<input type="email" id="adminEmail" placeholder="Enter email" required>
 
-    <h2>Admin List</h2>
+<label>Password</label>
+<input type="password" id="adminPassword" placeholder="Enter password" required>
 
-    <table border="1" cellpadding="10">
-        <thead>
-            <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Action</th>
-            </tr>
-        </thead>
-        <tbody id="adminTable"></tbody>
-    </table>
+<label>Role</label>
+<select id="adminRole">
+<option value="Admin">Admin</option>
+<option value="Manager">Manager</option>
+</select>
 
-    <br>
-    <a href="index.html">Back to Dashboard</a>
+<button type="submit">Add Admin</button>
+</form>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Role</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="adminTable"></tbody>
+</table>
+
+</div>
 </div>
 
-<script src="admin.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
