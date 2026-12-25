@@ -927,7 +927,7 @@ const firebaseConfig = {
   projectId: "carepoint-hospital-bf729",
   storageBucket: "carepoint-hospital-bf729.firebasestorage.app",
   messagingSenderId: "1013327666165",
-  appId: "1:3327666165:web:f5aa879b138dd0fbe21ebc"
+  appId: "1:1013327666165:web:f5aa879b138dd0fbe21ebc"
 };
 
 if (!firebase.apps.length) {
