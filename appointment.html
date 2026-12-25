@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarePoint - Appointment Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Appointment Management</h1>
+    <p>Book and manage patient appointments</p>
+
+    <h2>Book New Appointment</h2>
+
+    <form id="appointmentForm">
+
+        <input type="text" id="patientName"
+            placeholder="Patient Name" required>
+
+        <input type="text" id="doctorName"
+            placeholder="Doctor Name" required>
+
+        <input type="date" id="appointmentDate" required>
+
+        <input type="time" id="appointmentTime" required>
+
+        <select id="appointmentStatus">
+            <option value="Scheduled">Scheduled</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+        </select>
+
+        <button type="submit">Book Appointment</button>
+
+    </form>
+
+    <h2>Appointment Records</h2>
+
+    <div id="appointmentList"></div>
+
+    <br>
+
+    <a href="index.html">Back to Dashboard</a>
+
+</div>
+
+<script>
+
+let appointments = [];
+
+try {
+    appointments = JSON.parse(
+        localStorage.getItem("carepointAppointments")
+    ) || [];
+} catch (error) {
+    appointments = [];
+}
+
+const form = document.getElementById("appointmentForm");
+const appointmentList = document.getElementById("appointmentList");
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function displayAppointments() {
+
+    appointmentList.innerHTML = "";
+
+    appointments.forEach((appointment, index) => {
+
+        appointmentList.innerHTML += `
+            <div class="appointment-card">
+
+                <h3>${escapeHTML(appointment.patient)}</h3>
+
+                <p>Doctor: ${escapeHTML(appointment.doctor)}</p>
+
+                <p>Date: ${escapeHTML(appointment.date)}</p>
+
+                <p>Time: ${escapeHTML(appointment.time)}</p>
+
+                <p>Status: ${escapeHTML(appointment.status)}</p>
+
+                <button onclick="deleteAppointment(${index})">
+                    Delete
+                </button>
+
+            </div>
+        `;
+
+    });
+
+    if (appointments.length === 0) {
+        appointmentList.innerHTML =
+            "<p>No appointments found.</p>";
+    }
+
+}
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const appointment = {
+
+        patient: document.getElementById("patientName").value.trim(),
+
+        doctor: document.getElementById("doctorName").value.trim(),
+
+        date: document.getElementById("appointmentDate").value,
+
+        time: document.getElementById("appointmentTime").value,
+
+        status: document.getElementById("appointmentStatus").value
+
+    };
+
+    appointments.push(appointment);
+
+    localStorage.setItem(
+        "carepointAppointments",
+        JSON.stringify(appointments)
+    );
+
+    form.reset();
+
+    displayAppointments();
+
+});
+
+function deleteAppointment(index) {
+
+    if (confirm("Delete this appointment?")) {
+
+        appointments.splice(index, 1);
+
+        localStorage.setItem(
+            "carepointAppointments",
+            JSON.stringify(appointments)
+        );
+
+        displayAppointments();
+
+    }
+
+}
+
+displayAppointments();
+
+</script>
+
+</body>
+</html>

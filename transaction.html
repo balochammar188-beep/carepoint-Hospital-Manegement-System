@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarePoint - Transactions</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Transaction Management</h1>
+    <p>Manage hospital payments and transactions.</p>
+
+    <h2>Financial Overview</h2>
+
+    <div class="cards">
+
+        <div class="card blue">
+            <h3>Total Transactions</h3>
+            <h1 id="totalTransactions">0</h1>
+        </div>
+
+        <div class="card">
+            <h3>Total Revenue (Paid)</h3>
+            <h1 id="totalRevenue">Rs. 0</h1>
+        </div>
+
+        <div class="card">
+            <h3>Pending Payments</h3>
+            <h1 id="pendingPayments">0</h1>
+        </div>
+
+    </div>
+
+    <h2>Add New Transaction</h2>
+
+    <form id="transactionForm">
+
+        <input type="text" id="patientName"
+            placeholder="Patient Name" required>
+
+        <input type="number" id="amount"
+            placeholder="Amount in Rs." min="1" required>
+
+        <select id="paymentMethod" required>
+            <option value="Cash">Cash</option>
+            <option value="Card">Card</option>
+            <option value="Online">Online</option>
+        </select>
+
+        <select id="paymentStatus" required>
+            <option value="Paid">Paid</option>
+            <option value="Pending">Pending</option>
+        </select>
+
+        <button type="submit">+ Add Transaction</button>
+
+    </form>
+
+    <h2>Transaction Records</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Transaction ID</th>
+                <th>Patient</th>
+                <th>Amount</th>
+                <th>Method</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="transactionTable"></tbody>
+    </table>
+
+    <br>
+
+    <a href="index.html">Back to Dashboard</a>
+
+</div>
+
+<script>
+
+let transactions = [];
+
+try {
+    transactions = JSON.parse(
+        localStorage.getItem("carepointTransactions")
+    ) || [];
+} catch (error) {
+    transactions = [];
+}
+
+const form = document.getElementById("transactionForm");
+const table = document.getElementById("transactionTable");
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function displayTransactions() {
+
+    table.innerHTML = "";
+
+    let revenue = 0;
+    let pending = 0;
+
+    transactions.forEach((item, index) => {
+
+        if (item.status === "Paid") {
+            revenue += Number(item.amount);
+        } else {
+            pending++;
+        }
+
+        table.innerHTML += `
+            <tr>
+                <td>${escapeHTML(item.id)}</td>
+                <td>${escapeHTML(item.patient)}</td>
+                <td>Rs. ${Number(item.amount).toLocaleString("en-PK")}</td>
+                <td>${escapeHTML(item.method)}</td>
+                <td>${escapeHTML(item.status)}</td>
+                <td>
+                    <button onclick="deleteTransaction(${index})">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+        `;
+
+    });
+
+    if (transactions.length === 0) {
+        table.innerHTML =
+            '<tr><td colspan="6">No transactions found.</td></tr>';
+    }
+
+    document.getElementById("totalTransactions").innerText =
+        transactions.length;
+
+    document.getElementById("totalRevenue").innerText =
+        "Rs. " + revenue.toLocaleString("en-PK");
+
+    document.getElementById("pendingPayments").innerText =
+        pending;
+
+}
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const transaction = {
+
+        id: "TRX-" + Date.now(),
+
+        patient: document.getElementById("patientName").value.trim(),
+
+        amount: Number(document.getElementById("amount").value),
+
+        method: document.getElementById("paymentMethod").value,
+
+        status: document.getElementById("paymentStatus").value
+
+    };
+
+    transactions.push(transaction);
+
+    localStorage.setItem(
+        "carepointTransactions",
+        JSON.stringify(transactions)
+    );
+
+    form.reset();
+
+    displayTransactions();
+
+});
+
+function deleteTransaction(index) {
+
+    if (confirm("Delete this transaction?")) {
+
+        transactions.splice(index, 1);
+
+        localStorage.setItem(
+            "carepointTransactions",
+            JSON.stringify(transactions)
+        );
+
+        displayTransactions();
+
+    }
+
+}
+
+displayTransactions();
+
+</script>
+
+</body>
+</html>

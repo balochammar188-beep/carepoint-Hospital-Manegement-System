@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarePoint - Bedroom Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Bedroom Management</h1>
+    <p>Manage hospital beds and rooms easily.</p>
+
+    <h2>Bed Overview</h2>
+
+    <div class="cards">
+
+        <div class="card blue">
+            <h3>Total Beds</h3>
+            <h1 id="totalBeds">0</h1>
+        </div>
+
+        <div class="card">
+            <h3>Available Beds</h3>
+            <h1 id="availableBeds">0</h1>
+        </div>
+
+        <div class="card">
+            <h3>Occupied Beds</h3>
+            <h1 id="occupiedBeds">0</h1>
+        </div>
+
+    </div>
+
+    <h2>Add New Bed</h2>
+
+    <form id="bedForm">
+
+        <input type="text" id="roomNumber"
+            placeholder="Enter Room Number" required>
+
+        <input type="text" id="bedNumber"
+            placeholder="Enter Bed Number" required>
+
+        <select id="bedStatus">
+            <option value="Available">Available</option>
+            <option value="Occupied">Occupied</option>
+        </select>
+
+        <button type="submit">+ Add Bed</button>
+
+    </form>
+
+    <h2>Bed Records</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Room Number</th>
+                <th>Bed Number</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="bedTable"></tbody>
+    </table>
+
+    <br>
+
+    <a href="index.html">Back to Dashboard</a>
+
+</div>
+
+<script>
+
+let beds = JSON.parse(
+    localStorage.getItem("carepointBeds")
+) || [];
+
+const bedForm = document.getElementById("bedForm");
+
+function displayBeds() {
+
+    const table = document.getElementById("bedTable");
+
+    table.innerHTML = "";
+
+    let available = 0;
+    let occupied = 0;
+
+    beds.forEach((bed, index) => {
+
+        if (bed.status === "Available") {
+            available++;
+        } else {
+            occupied++;
+        }
+
+        table.innerHTML += `
+            <tr>
+                <td>${bed.room}</td>
+                <td>${bed.number}</td>
+                <td>${bed.status}</td>
+                <td>
+                    <button onclick="deleteBed(${index})">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+        `;
+
+    });
+
+    document.getElementById("totalBeds").innerText = beds.length;
+    document.getElementById("availableBeds").innerText = available;
+    document.getElementById("occupiedBeds").innerText = occupied;
+
+}
+
+bedForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const bed = {
+        room: document.getElementById("roomNumber").value.trim(),
+        number: document.getElementById("bedNumber").value.trim(),
+        status: document.getElementById("bedStatus").value
+    };
+
+    beds.push(bed);
+
+    localStorage.setItem(
+        "carepointBeds",
+        JSON.stringify(beds)
+    );
+
+    bedForm.reset();
+
+    displayBeds();
+
+});
+
+function deleteBed(index) {
+
+    if (confirm("Delete this bed?")) {
+
+        beds.splice(index, 1);
+
+        localStorage.setItem(
+            "carepointBeds",
+            JSON.stringify(beds)
+        );
+
+        displayBeds();
+
+    }
+
+}
+
+displayBeds();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CarePoint Hospital Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <h2>🏥 CarePoint</h2>
+
+        <ul>
+
+            <li class="active">
+                <a href="index.html">Dashboard</a>
+            </li>
+
+            <li>
+                <a href="patients.html">Patients</a>
+            </li>
+
+            <li>
+                <a href="doctor.html">Doctors</a>
+            </li>
+
+            <li>
+                <a href="./appointment.html">Appointment</a>
+            </li>
+
+            <li>
+                <a href="bedrooms.html">Bedroom</a>
+            </li>
+
+            <li>
+                <a href="lab-reports.html">Lab Reports</a>
+            </li>
+
+            <li>
+                <a href="./transaction.html">Transaction</a>
+            </li>
+
+            <li>
+                <a href="add-admin.html">Add Admin</a>
+                <div class="card">
+    <h2>Monthly Patients Report</h2>
+    <div class="card">
+    <h2>Payment Methods Report</h2>
+    <canvas id="paymentChart"></canvas>
+</div>
+    <canvas id="patientChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+            </li>
+
+            <li>Settings</li>
+
+        </ul>
+
+        <p class="logout">Log out</p>
+
+    </aside>
+
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <header>
+
+            <input type="text" placeholder="Search...">
+
+            <h3>Welcome, Admin</h3>
+
+        </header>
+
+
+        <h2>Dashboard Overview</h2>
+
+
+        <div class="cards">
+
+            <div class="card blue">
+
+                <h3>Total Doctors</h3>
+
+                <h1 id="dashboardDoctors">0</h1>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Total Patients</h3>
+
+                <h1 id="dashboardPatients">0</h1>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Total Transaction</h3>
+
+                <h1 id="dashboardTransactions">0</h1>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Total Appointment</h3>
+
+                <h1 id="dashboardAppointments">0</h1>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

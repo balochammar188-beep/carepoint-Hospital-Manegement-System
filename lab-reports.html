@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarePoint - Lab Reports</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Lab Reports Management</h1>
+    <p>Manage patient laboratory reports easily.</p>
+
+    <h2>Add New Lab Report</h2>
+
+    <form id="labForm">
+
+        <input type="text" id="patientName"
+            placeholder="Patient Name" required>
+
+        <input type="text" id="testName"
+            placeholder="Test Name" required>
+
+        <input type="date" id="testDate" required>
+
+        <input type="text" id="testResult"
+            placeholder="Test Result" required>
+
+        <select id="testStatus">
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
+        </select>
+
+        <button type="submit">+ Add Report</button>
+
+    </form>
+
+    <h2>Lab Reports Records</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Patient Name</th>
+                <th>Test Name</th>
+                <th>Date</th>
+                <th>Result</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="labTable"></tbody>
+    </table>
+
+    <br>
+
+    <a href="index.html">Back to Dashboard</a>
+
+</div>
+
+<script>
+
+let reports = [];
+
+try {
+    reports = JSON.parse(
+        localStorage.getItem("carepointLabReports")
+    ) || [];
+} catch (error) {
+    reports = [];
+}
+
+const labForm = document.getElementById("labForm");
+const labTable = document.getElementById("labTable");
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function displayReports() {
+
+    labTable.innerHTML = "";
+
+    reports.forEach((report, index) => {
+
+        labTable.innerHTML += `
+            <tr>
+                <td>${escapeHTML(report.patient)}</td>
+                <td>${escapeHTML(report.test)}</td>
+                <td>${escapeHTML(report.date)}</td>
+                <td>${escapeHTML(report.result)}</td>
+                <td>${escapeHTML(report.status)}</td>
+                <td>
+                    <button onclick="deleteReport(${index})">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+        `;
+
+    });
+
+    if (reports.length === 0) {
+        labTable.innerHTML =
+            '<tr><td colspan="6">No lab reports found.</td></tr>';
+    }
+
+}
+
+labForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const report = {
+
+        patient: document.getElementById("patientName").value.trim(),
+
+        test: document.getElementById("testName").value.trim(),
+
+        date: document.getElementById("testDate").value,
+
+        result: document.getElementById("testResult").value.trim(),
+
+        status: document.getElementById("testStatus").value
+
+    };
+
+    reports.push(report);
+
+    localStorage.setItem(
+        "carepointLabReports",
+        JSON.stringify(reports)
+    );
+
+    labForm.reset();
+
+    displayReports();
+
+});
+
+function deleteReport(index) {
+
+    if (confirm("Delete this lab report?")) {
+
+        reports.splice(index, 1);
+
+        localStorage.setItem(
+            "carepointLabReports",
+            JSON.stringify(reports)
+        );
+
+        displayReports();
+
+    }
+
+}
+
+displayReports();
+
+</script>
+
+</body>
+</html>

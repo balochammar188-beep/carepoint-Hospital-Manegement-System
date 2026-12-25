@@ -1,0 +1,196 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f4f9;
+    color: #222;
+}
+
+h1 {
+    color: #ffffff;
+    background: #407bfa;
+    padding: 30px;
+    text-align: center;
+    border-radius: 10px;
+    margin: 30px;
+}
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 240px;
+    background: white;
+    padding: 25px;
+    box-shadow: 2px 0 10px #ddd;
+}
+
+.sidebar h2 {
+    color: #407bfa;
+    margin-bottom: 35px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    padding: 15px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.sidebar li:hover,
+.sidebar li.active {
+    background: #407bfa;
+    color: white;
+}
+
+.logout {
+    margin-top: 100px;
+    cursor: pointer;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+}
+
+header input {
+    padding: 12px;
+    width: 300px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 3px 12px #ddd;
+}
+
+.card h3 {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.card h1 {
+    font-size: 28px;
+    color: #222;
+}
+
+.card.blue {
+    background: #407bfa;
+    color: white;
+}
+
+.card.blue h1 {
+    color: white;
+}
+.patient-page {
+    padding: 25px;
+    color: #222;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    color: #1769aa;
+}
+
+.admin-tag {
+    background: #e3f2fd;
+    padding: 12px 20px;
+    border-radius: 20px;
+    color: #1769aa;
+}
+
+.patient-stats {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.stat-card, .patient-form, .patient-list {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px #ddd;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    flex: 1;
+}
+
+.stat-card h2 {
+    color: #087cf0;
+    font-size: 30px;
+}
+
+.patient-form input,
+.patient-list input {
+    padding: 13px;
+    margin: 10px 5px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.patient-form button {
+    background: #087cf0;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.patient-list table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.patient-list th,
+.patient-list td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.patient-list th {
+    background: #087cf0;
+    color: white;
+}
+
+@media(max-width:700px) {
+    .patient-stats {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarePoint - Doctor Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Doctor Management</h1>
+        <p>Add and manage hospital doctors</p>
+
+        <h2>Add New Doctor</h2>
+
+        <form id="doctorForm">
+            <input type="text" id="doctorName"
+                placeholder="Doctor Name" required>
+
+            <input type="text" id="specialization"
+                placeholder="Specialization" required>
+
+            <input type="tel" id="doctorPhone"
+                placeholder="Phone Number" required>
+
+            <input type="email" id="doctorEmail"
+                placeholder="Email Address" required>
+
+            <button type="submit">Add Doctor</button>
+        </form>
+
+        <h2>Doctor Records</h2>
+
+        <div id="doctorList"></div>
+
+        <br>
+        <a href="index.html">Back to Dashboard</a>
+    </div>
+
+    <script>
+        let doctors = JSON.parse(
+            localStorage.getItem("carepointDoctors")
+        ) || [];
+
+        const form = document.getElementById("doctorForm");
+        const doctorList = document.getElementById("doctorList");
+
+        function displayDoctors() {
+            doctorList.innerHTML = "";
+
+            doctors.forEach((doctor, index) => {
+                doctorList.innerHTML += `
+                    <div class="doctor-card">
+                        <h3>${escapeHTML(doctor.name)}</h3>
+                        <p>Specialization: ${escapeHTML(doctor.specialization)}</p>
+                        <p>Phone: ${escapeHTML(doctor.phone)}</p>
+                        <p>Email: ${escapeHTML(doctor.email)}</p>
+                        <button onclick="deleteDoctor(${index})">
+                            Delete
+                        </button>
+                    </div>
+                `;
+            });
+        }
+
+        function escapeHTML(value) {
+            return String(value).replace(/[&<>"']/g, char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[char]);
+        }
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const doctor = {
+                name: document.getElementById("doctorName").value.trim(),
+                specialization: document.getElementById("specialization").value.trim(),
+                phone: document.getElementById("doctorPhone").value.trim(),
+                email: document.getElementById("doctorEmail").value.trim()
+            };
+
+            doctors.push(doctor);
+
+            localStorage.setItem(
+                "carepointDoctors",
+                JSON.stringify(doctors)
+            );
+
+            form.reset();
+            displayDoctors();
+        });
+
+        function deleteDoctor(index) {
+            if (confirm("Delete this doctor?")) {
+                doctors.splice(index, 1);
+                localStorage.setItem(
+                    "carepointDoctors",
+                    JSON.stringify(doctors)
+                );
+                displayDoctors();
+            }
+        }
+
+        displayDoctors();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarePoint - Patients</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="patient-page">
+
+        <div class="page-header">
+            <div>
+                <h1>Patients Management</h1>
+                <p>Manage hospital patients easily</p>
+            </div>
+            <a href="index.html">Back to Dashboard</a>
+        </div>
+
+        <div class="patient-stats">
+            <div class="stat-box">
+                <h3>Total Patients</h3>
+                <h2 id="totalPatients">0</h2>
+            </div>
+
+            <div class="stat-box">
+                <h3>New Patients</h3>
+                <h2 id="newPatients">0</h2>
+            </div>
+        </div>
+
+        <div class="patient-form">
+            <h2>Add New Patient</h2>
+
+            <input type="text" id="patientName"
+                placeholder="Enter Patient Name">
+
+            <input type="number" id="patientAge"
+                placeholder="Enter Patient Age">
+
+            <input type="text" id="patientDisease"
+                placeholder="Enter Disease">
+
+            <button onclick="addPatient()">Add Patient</button>
+        </div>
+
+        <div class="patient-list">
+            <h2>Patient Records</h2>
+
+            <input type="text" id="searchPatient"
+                placeholder="Search patient..."
+                oninput="showPatients()">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Disease</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="patientTable"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
