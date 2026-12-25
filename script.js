@@ -920,6 +920,21 @@ document.addEventListener("DOMContentLoaded", function () {
         imageDisplay.src = savedImage;
     }
 });
+// Firebase Connection
+const firebaseConfig = {
+  apiKey: "AIzaSyDmaayM01p6PwnKoqvjbWIEYb_rSSElEhg",
+  authDomain: "carepoint-hospital-bf729.firebaseapp.com",
+  projectId: "carepoint-hospital-bf729",
+  storageBucket: "carepoint-hospital-bf729.firebasestorage.app",
+  messagingSenderId: "1013327666165",
+  appId: "1:3327666165:web:f5aa879b138dd0fbe21ebc"
+};
+
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
+
+const db = firebase.firestore();
 
 
 
