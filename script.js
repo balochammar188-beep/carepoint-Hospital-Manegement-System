@@ -935,6 +935,16 @@ if (!firebase.apps.length) {
 }
 
 const db = firebase.firestore();
+// Firebase Authentication
+const auth = firebase.auth();
+
+auth.onAuthStateChanged(function(user) {
+    if (user) {
+        console.log("CarePoint User Logged In:", user.uid);
+    } else {
+        console.log("CarePoint User Not Logged In");
+    }
+});
 
 
 
