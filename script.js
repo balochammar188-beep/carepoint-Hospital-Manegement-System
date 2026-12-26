@@ -939,10 +939,14 @@ const db = firebase.firestore();
 const auth = firebase.auth();
 
 auth.onAuthStateChanged(function(user) {
-    if (user) {
-        console.log("CarePoint User Logged In:", user.uid);
-    } else {
-        console.log("CarePoint User Not Logged In");
+    const currentPage = window.location.pathname;
+
+    if (!user && !currentPage.endsWith("login.html")) {
+        window.location.href = "login.html";
+    }
+
+    if (user && currentPage.endsWith("login.html")) {
+        window.location.href = "index.html";
     }
 });
 
